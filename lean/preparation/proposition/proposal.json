@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider pairs of positive rational sequences \\(x,y\\) indexed by \\(n=0,1,2,\\ldots\\), with",
+      "id": "positive-forward-domain",
+      "lean_fragment": "def SvininForwardGcd.IsSourcePair (x y : ℕ → ℚ) : Prop :=\n  x 0 = 1 ∧ x 1 = 1 ∧ x 2 = 2 ∧\n  y 0 = 1 ∧ y 1 = 1 ∧ y 2 = 3 ∧\n  (∀ n : ℕ, 0 < x n ∧ 0 < y n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(x_0,x_1,x_2)=(1,1,2),\\qquad\n(y_0,y_1,y_2)=(1,1,3).",
+      "id": "initial-data",
+      "lean_fragment": "x 0 = 1 ∧ x 1 = 1 ∧ x 2 = 2 ∧\n  y 0 = 1 ∧ y 1 = 1 ∧ y 2 = 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x_n y_{n+3} &= 4x_{n+1}y_{n+2}+2x_{n+2}y_{n+1}",
+      "id": "update-y",
+      "lean_fragment": "∀ n : ℕ,\n    x n * y (n + 3) = 4 * x (n + 1) * y (n + 2) + 2 * x (n + 2) * y (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "y_n x_{n+3} &= 4y_{n+1}x_{n+2}+y_{n+2}x_{n+1}",
+      "id": "update-x",
+      "lean_fragment": "∀ n : ℕ,\n    y n * x (n + 3) = 4 * y (n + 1) * x (n + 2) + y (n + 2) * x (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that such a pair exists and that every such pair has integer terms.",
+      "id": "existence",
+      "lean_fragment": "(∃ (x : ℕ → ℚ) (y : ℕ → ℚ), SvininForwardGcd.IsSourcePair x y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that such a pair exists and that every such pair has integer terms.",
+      "id": "integrality",
+      "lean_fragment": "∀ n : ℕ, (x n).den = 1 ∧ (y n).den = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For such terms the gcd of the absolute reduced numerators is the ordinary integer gcd.",
+      "id": "integer-gcd",
+      "lean_fragment": "Nat.gcd (x n).num.natAbs (y n).num.natAbs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every such pair there is a function \\(\\varepsilon:\\mathbb{N}\\to\\mathbb{N}\\) such that for all \\(n\\ge 0\\),\n\\[\n\\gcd(x_n,y_n)=2^{\\varepsilon(n)}",
+      "id": "power-of-two",
+      "lean_fragment": "∃ ε : ℕ → ℕ,\n      (∀ n : ℕ, SvininForwardGcd.g x y n = 2 ^ ε n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\varepsilon(n)\\le \\varepsilon(n+1).",
+      "id": "exponent-nondecrease",
+      "lean_fragment": "∀ n : ℕ, ε n ≤ ε (n + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dc9bd825b3fba78b407a909ead53c6a523167466",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target requires a positive rational forward pair to exist, establishes integrality for every admissible pair, and states both gcd properties through one natural-valued exponent function for each pair.",
+      "credit": "Andrei K. Svinin gives the data, applies Theorem 5.1 to integrality, and poses the gcd conjecture in §6 of arXiv:2611.02309v1. TrureTuring contributors provide the forward formal proof in LaurentSystemGcdPowerOfTwo.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "The conjecture asks whether every gcd in the fixed example has no odd prime divisor and whether the exponent of 2 can ever decrease along the forward orbit.",
+      "statement": "Consider pairs of positive rational sequences \\(x,y\\) indexed by \\(n=0,1,2,\\ldots\\), with\n\\[\n(x_0,x_1,x_2)=(1,1,2),\\qquad\n(y_0,y_1,y_2)=(1,1,3).\n\\]\nand satisfying the following coupled recurrences for every \\(n\\ge 0\\).\n\\[\n\\begin{aligned}\nx_n y_{n+3} &= 4x_{n+1}y_{n+2}+2x_{n+2}y_{n+1},\\\\\ny_n x_{n+3} &= 4y_{n+1}x_{n+2}+y_{n+2}x_{n+1}.\n\\end{aligned}\n\\]\n\nShow that such a pair exists and that every such pair has integer terms. The conjecture is that for every such pair there is a function \\(\\varepsilon:\\mathbb{N}\\to\\mathbb{N}\\) such that for all \\(n\\ge 0\\),\n\\[\n\\gcd(x_n,y_n)=2^{\\varepsilon(n)},\\qquad\n\\varepsilon(n)\\le \\varepsilon(n+1).\n\\]",
+      "title": "Svinin’s forward gcd conjecture (§6)"
+    },
+    "zh": {
+      "contribution": "Lean 目标要求固定初值的正有理数序列对存在，证明每个符合条件的序列对各项均为整数，并对每个序列对用同一个自然数值指数函数陈述最大公约数的幂式与单调性。",
+      "credit": "Andrei K. Svinin 在 arXiv:2611.02309v1 第 6 节给出算例数据，应用定理 5.1 说明整数性，并提出最大公约数猜想。TrureTuring 贡献者在固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的 LaurentSystemGcdPowerOfTwo.result 中给出正向形式化证明。",
+      "motivation": "猜想询问固定算例中各项最大公约数的素因子是否只能是 2，以及 2 的指数是否会沿正向索引下降。",
+      "statement": "考虑正有理数序列对 \\(x,y\\)，索引为 \\(n=0,1,2,\\ldots\\)，初值为\n\\[\n(x_0,x_1,x_2)=(1,1,2),\\qquad\n(y_0,y_1,y_2)=(1,1,3).\n\\]\n且对每个 \\(n\\ge 0\\) 满足以下耦合递推方程。\n\\[\n\\begin{aligned}\nx_n y_{n+3} &= 4x_{n+1}y_{n+2}+2x_{n+2}y_{n+1},\\\\\ny_n x_{n+3} &= 4y_{n+1}x_{n+2}+y_{n+2}x_{n+1}.\n\\end{aligned}\n\\]\n\n证明这样的序列对存在，而且每个满足条件的序列对的各项都是整数。猜想断言，对每个这样的序列对，存在函数 \\(\\varepsilon:\\mathbb{N}\\to\\mathbb{N}\\)，使得对所有 \\(n\\ge 0\\) 都有\n\\[\n\\gcd(x_n,y_n)=2^{\\varepsilon(n)},\\qquad\n\\varepsilon(n)\\le \\varepsilon(n+1).\n\\]",
+      "title": "Svinin 正向递推最大公约数猜想（第 6 节）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-145509-3375-SvininForwardGcd",
+  "review_scope": {
+    "boundary_cases": "The equations start at n = 0, advancing to the entries at n = 3. The initial triples, the gcd at n = 0 and the comparison of the exponents at 0 and 1 are all included.",
+    "correspondence": {
+      "conclusion": "The target asserts existence of an admissible pair and, for every admissible pair, integer values at every index and one natural-valued exponent function satisfying both the gcd equality and the adjacent nondecrease condition.",
+      "correspondence": "Positive forward terms make each recurrence update well defined. At each index the denominator-one conjunct makes the numerator gcd an integer gcd. The adjacent inequality is equivalent to nondecrease on the natural indices.",
+      "definitions": "IsSourcePair specializes both bilinear equations (0.2) to the given coefficients, ordered initial triples and positive rational forward sequences. At denominator one, g is the ordinary integer gcd of the two terms at the same index.",
+      "hypotheses": "The initial triples are (1,1,2) and (1,1,3). The values (a,b,c,d) are (4,2,1,4), and both components are positive and obey both equations at each natural index.",
+      "reviewer": "site-review-BtIhXvvNUr3IblucBANe8TVYHwgGkE2hWgtdkzc_zgE",
+      "scope": "The paper introduces the general system on integer indices. This target follows the archive's offset-zero forward formulation for the single §6 example, with first index 0 as in the published table.",
+      "source_statement": "Svinin §6 fixes the data on printed p. 9 and conjectures the power of two and its nondecreasing nonnegative exponent in the opening paragraph of printed p. 10. Equation (0.2) appears on printed p. 1."
+    },
+    "dependencies": "The target uses Mathlib for rationals and the natural gcd. The cited proof imports the fixed TrureTuring module LaurentSystemGcdPowerOfTwo. Theorem 5.1 is the paper's integrality reference.",
+    "domains": "Both sequences take positive values in ℚ on ℕ. Integrality is expressed by reduced denominator one. The gcd and the exponent take values in ℕ.",
+    "nonvacuity": "The target explicitly requires a positive rational source pair. With positive initial terms and coefficients, each forward division is by a positive earlier term and produces a positive rational next term.",
+    "preparer": "site-publication-dc9bd825b3fba78b407a909ead53c6a523167466",
+    "reviewer": "site-review-BtIhXvvNUr3IblucBANe8TVYHwgGkE2hWgtdkzc_zgE",
+    "source_sha256": "3967e640a62fc9c4370c6a01da8c5d2a80d368c33087d4b219b4a66e8a60d6d8",
+    "target_digest": "5c79dfac3b7fc5fe67e2a330a1f4d60cfa2df90f53e65045c88ede3a8efc4984"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrei K. Svinin"
+    ],
+    "locator": "arXiv:2611.02309v1, §6, first paragraph on p. 10, for the example on p. 9 using equation (0.2) on p. 1. The registered target takes the forward indices n ≥ 0.",
+    "path": "README.md",
+    "prior_credit": "Svinin applies Theorem 5.1 in §6 to establish integrality for this example, lists its gcd values for indices 0 through 8, and conjectures the power of two and the monotonicity of its exponent. The TrureTuring contributors prove forward existence, integrality and the full forward gcd assertion in LaurentSystemGcdPowerOfTwo.result.",
+    "revision": "dc9bd825b3fba78b407a909ead53c6a523167466",
+    "sha256": "3967e640a62fc9c4370c6a01da8c5d2a80d368c33087d4b219b4a66e8a60d6d8"
+  },
+  "source_digest": "3967e640a62fc9c4370c6a01da8c5d2a80d368c33087d4b219b4a66e8a60d6d8",
+  "sources": {
+    "README.md": {
+      "sha256": "3967e640a62fc9c4370c6a01da8c5d2a80d368c33087d4b219b4a66e8a60d6d8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Positive rational forward solutions with Svinin's Section 6 data. -/\ndef SvininForwardGcd.IsSourcePair (x y : ℕ → ℚ) : Prop :=\n  x 0 = 1 ∧ x 1 = 1 ∧ x 2 = 2 ∧\n  y 0 = 1 ∧ y 1 = 1 ∧ y 2 = 3 ∧\n  (∀ n : ℕ, 0 < x n ∧ 0 < y n) ∧\n  (∀ n : ℕ,\n    x n * y (n + 3) = 4 * x (n + 1) * y (n + 2) + 2 * x (n + 2) * y (n + 1)) ∧\n  (∀ n : ℕ,\n    y n * x (n + 3) = 4 * y (n + 1) * x (n + 2) + y (n + 2) * x (n + 1))\n\n/-- The gcd of the absolute reduced numerators, which gives the integer gcd\nwhen both rational values have denominator one. -/\ndef SvininForwardGcd.g (x y : ℕ → ℚ) (n : ℕ) : ℕ :=\n  Nat.gcd (x n).num.natAbs (y n).num.natAbs\n\n/-- Forward existence, integrality and the gcd conjecture for Svinin's example. -/\ndef wishpool_target_prop : Prop :=\n  (∃ (x : ℕ → ℚ) (y : ℕ → ℚ), SvininForwardGcd.IsSourcePair x y) ∧\n  ∀ (x : ℕ → ℚ) (y : ℕ → ℚ), SvininForwardGcd.IsSourcePair x y →\n    (∀ n : ℕ, (x n).den = 1 ∧ (y n).den = 1) ∧\n    ∃ ε : ℕ → ℕ,\n      (∀ n : ℕ, SvininForwardGcd.g x y n = 2 ^ ε n) ∧\n      (∀ n : ℕ, ε n ≤ ε (n + 1))\n",
+    "state": "preparing",
+    "target_digest": "5c79dfac3b7fc5fe67e2a330a1f4d60cfa2df90f53e65045c88ede3a8efc4984"
+  },
+  "target_id": "proposition"
+}
