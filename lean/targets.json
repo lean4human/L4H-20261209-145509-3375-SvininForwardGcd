@@ -24,6 +24,30 @@
           "value": "该猜想询问两列整数在同一索引处的最大公约数是否只含素因子 2，以及 2 的指数是否会随索引下降。"
         }
       },
+      "review": {
+        "boundary_cases": "The equations start at n = 0, advancing to the entries at n = 3. The initial triples, the gcd at n = 0 and the comparison of the exponents at 0 and 1 are all included.",
+        "correspondence": {
+          "conclusion": "The target asserts existence of an admissible pair and, for every admissible pair, integer values at every index and one natural-valued exponent function satisfying both the gcd equality and the adjacent nondecrease condition.",
+          "correspondence": "Positive forward terms make each recurrence update well defined. At each index the denominator-one conjunct makes the numerator gcd an integer gcd. The adjacent inequality is equivalent to nondecrease on the natural indices.",
+          "definitions": "IsSourcePair specializes both bilinear equations (0.2) to the given coefficients, ordered initial triples and positive rational forward sequences. At denominator one, g is the ordinary integer gcd of the two terms at the same index.",
+          "hypotheses": "The initial triples are (1,1,2) and (1,1,3). The values (a,b,c,d) are (4,2,1,4), and both components are positive and obey both equations at each natural index.",
+          "reviewer": "site-review-BtIhXvvNUr3IblucBANe8TVYHwgGkE2hWgtdkzc_zgE",
+          "scope": "The paper introduces the general system on integer indices. This target follows the archive's offset-zero forward formulation for the single §6 example, with first index 0 as in the published table.",
+          "source_statement": "Svinin §6 fixes the data on printed p. 9 and conjectures the power of two and its nondecreasing nonnegative exponent in the opening paragraph of printed p. 10. Equation (0.2) appears on printed p. 1."
+        },
+        "dependencies": "The target uses Mathlib for rationals and the natural gcd. The cited proof imports the fixed TrureTuring module LaurentSystemGcdPowerOfTwo. Theorem 5.1 is the paper's integrality reference.",
+        "domains": "Both sequences take positive values in ℚ on ℕ. Integrality is expressed by reduced denominator one. The gcd and the exponent take values in ℕ.",
+        "evidence": {
+          "audit_sha256": "7ca1ec50e2125aefa12282e019124cbcfb5577d825d84b1acdc706a00beb79f6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e825557690ec91bc41d9848ffd1963b2baf6abd966bfe79c036310de337449c9"
+        },
+        "nonvacuity": "The target explicitly requires a positive rational source pair. With positive initial terms and coefficients, each forward division is by a positive earlier term and produces a positive rational next term.",
+        "preparer": "site-publication-dc9bd825b3fba78b407a909ead53c6a523167466",
+        "reviewer": "site-review-BtIhXvvNUr3IblucBANe8TVYHwgGkE2hWgtdkzc_zgE",
+        "source_sha256": "3967e640a62fc9c4370c6a01da8c5d2a80d368c33087d4b219b4a66e8a60d6d8",
+        "target_digest": "5c79dfac3b7fc5fe67e2a330a1f4d60cfa2df90f53e65045c88ede3a8efc4984"
+      },
       "source": {
         "authors": [
           "Andrei K. Svinin"
@@ -34,7 +58,7 @@
         "revision": "dc9bd825b3fba78b407a909ead53c6a523167466",
         "sha256": "3967e640a62fc9c4370c6a01da8c5d2a80d368c33087d4b219b4a66e8a60d6d8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5c79dfac3b7fc5fe67e2a330a1f4d60cfa2df90f53e65045c88ede3a8efc4984"
     }
   }
