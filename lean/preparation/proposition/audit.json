@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positivity test includes all three seeds and the first computed terms, starting at index zero.",
+      "clause": "positive-forward-domain",
+      "conclusion": "Every pair in the theorem's universal clause is a positive rational forward solution with the §6 data.",
+      "definitions": "IsSourcePair uses pointwise positivity over rational terms and natural indexing from zero.",
+      "dependencies": "The domain and positivity use ℕ, ℚ and their standard order. The paper's forward updates follow from (0.2).",
+      "hypotheses": "The fixed positive seeds and the two updates with positive coefficients preserve positivity at each new index.",
+      "nonvacuity": "The positive seeds give a starting triple and the positive updates extend it at every forward step.",
+      "quantifiers": "The target binds two functions from ℕ to ℚ and requires strict positivity for both at every index.",
+      "scope_and_credit": "Printed p. 1 gives the general integer-indexed system. The §6 table on p. 9 and the TrureTuring archive locate this offset-zero forward specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial triples fill indices 0, 1 and 2. The equation at index 0 first determines index 3.",
+      "clause": "initial-data",
+      "conclusion": "The existence and universal clauses refer to the same fixed data, including the different third terms.",
+      "definitions": "The first three equalities give the x triple and the next three give the y triple in the same order as §6.",
+      "dependencies": "The six Lean equalities compare the function values to rational numerals, with the indices interpreted in ℕ.",
+      "hypotheses": "The updates start from x₀ = x₁ = y₀ = y₁ = 1, x₂ = 2 and y₂ = 3 as on printed p. 9.",
+      "nonvacuity": "All six given values are positive rational numbers, so they satisfy the strict positivity requirement at the seed indices.",
+      "quantifiers": "Every admissible pair satisfies all six equalities, with a fixed value for each component at each seed index.",
+      "scope_and_credit": "Svinin fixes these initial data for the example on printed p. 9. The gcd conjecture refers to that example on p. 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the equality gives y₃ = 16, which agrees with the table on printed p. 9.",
+      "clause": "update-y",
+      "conclusion": "The equality fixes the y update from the previously specified coordinates with the two terms in their source positions.",
+      "definitions": "The updates use xₙyₙ₊₃ with a = 4 multiplying xₙ₊₁yₙ₊₂ and b = 2 multiplying xₙ₊₂yₙ₊₁.",
+      "dependencies": "The Lean equality uses rational multiplication and addition. The natural indices are shifted by 1, 2 and 3 as in (0.2).",
+      "hypotheses": "Since xₙ is positive, the product equation is equivalent to computing yₙ₊₃ by division by xₙ.",
+      "nonvacuity": "For positive earlier coordinates the right-hand side and divisor are positive, so the y update is a positive rational.",
+      "quantifiers": "The first equality of (0.2) is imposed on every admissible pair for every natural index n.",
+      "scope_and_credit": "The first equation is from printed p. 1 and its coefficients come from Svinin's §6 example on printed p. 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the equality gives x₃ = 11, which agrees with the table on printed p. 9.",
+      "clause": "update-x",
+      "conclusion": "The Lean equality fixes the x update with an implicit unit coefficient on its second summand.",
+      "definitions": "The x update uses d = 4 on yₙ₊₁xₙ₊₂ and c = 1 on yₙ₊₂xₙ₊₁, following the order in (0.2).",
+      "dependencies": "The rational multiplication and addition are those of (0.2), with c = 1 absorbed by the product in Lean.",
+      "hypotheses": "Positivity of yₙ allows division by yₙ in the forward update for xₙ₊₃.",
+      "nonvacuity": "The update takes positive earlier terms to a positive rational by summing positive products and dividing by yₙ.",
+      "quantifiers": "The second equality of (0.2) is imposed on the same two sequences for every natural index n.",
+      "scope_and_credit": "The second equation is from printed p. 1. The values of c and d are fixed by the §6 example on printed p. 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The construction starts with indices 0, 1 and 2 and computes both values at index 3 from that starting triple.",
+      "clause": "existence",
+      "conclusion": "The first conjunct guarantees that the class of pairs to which the gcd assertion applies is inhabited.",
+      "definitions": "The existential uses IsSourcePair, so its witness satisfies the initial data, positivity and both coupled equations.",
+      "dependencies": "Existence in the target is an explicit proof obligation. It is furnished by source_exists inside the fixed TrureTuring result.",
+      "hypotheses": "The fixed data and coefficients are positive, which makes both divisors nonzero throughout the forward construction.",
+      "nonvacuity": "Each next pair is determined by two divisions of positive rational expressions by positive rational earlier values.",
+      "quantifiers": "The outer existential binds both sequences of one pair. The subsequent universal clause then ranges over all source pairs.",
+      "scope_and_credit": "Svinin uses a concrete non-singular example in §6. The manuscript makes forward existence explicit in accordance with the archived formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The test includes x₂ = 2 and y₂ = 3 and all later values, even though those two seeds are not units.",
+      "clause": "integrality",
+      "conclusion": "The conclusion supplies integrality at all forward indices, so the gcd assertion concerns integer terms.",
+      "definitions": "A rational in reduced form is integral exactly when its denominator is one. This applies to both coordinates.",
+      "dependencies": "The paper uses Theorem 5.1 on printed pp. 8–9. The fixed Lean result supplies the denominator claim for every admissible pair.",
+      "hypotheses": "The paper takes x₀, x₁, y₀ and y₁ equal to one and computes integral ξ = 312 and η = 39 in this example.",
+      "nonvacuity": "The existence conjunct gives a source pair to which integrality applies, and positivity determines each forward update uniquely.",
+      "quantifiers": "After fixing any admissible pair, the target requires both denominators to be one at every natural index.",
+      "scope_and_credit": "The integrality argument is due to Svinin in §6 on p. 9. The formal integrality conjunct is supplied by the TrureTuring proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero both terms equal one, so g takes the value one as in the first entry of the paper's table.",
+      "clause": "integer-gcd",
+      "conclusion": "Nat.gcd on the natural magnitudes therefore computes the ordinary integer gcd denoted by gₙ on printed p. 9.",
+      "definitions": "When both reduced denominators are one, the absolute numerators are exactly the magnitudes of the two integers.",
+      "dependencies": "The correspondence uses the reduced numerator and denominator of Mathlib's rationals and the natural-number gcd.",
+      "hypotheses": "The target proves both denominator-one facts at each index, and IsSourcePair supplies positivity of both values.",
+      "nonvacuity": "The existence conjunct supplies an admissible pair with positive integral values, so the comparison applies to the example itself.",
+      "quantifiers": "For any source pair and any index n in ℕ, g takes the two values at that same index.",
+      "scope_and_credit": "Svinin defines gₙ from xₙ and yₙ on printed p. 9. The numerator construction is the Lean representation of that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Gcd one is covered by exponent zero, including index zero and the other initial entries of the p. 9 table.",
+      "clause": "power-of-two",
+      "conclusion": "The conclusion states exactly that the ordinary gcd at each forward index equals two raised to the corresponding exponent.",
+      "definitions": "The codomain ℕ captures nonnegative integer exponents, and g represents the gcd of the two integer terms.",
+      "dependencies": "The equality uses natural exponentiation and Nat.gcd through g. LaurentSystemGcdPowerOfTwo.result supplies this uniform equality.",
+      "hypotheses": "The equality applies to the fixed §6 recurrence and uses the integrality already required for both terms at every index.",
+      "nonvacuity": "The existence conjunct supplies a forward pair and the gcd equality applies to it at all natural indices.",
+      "quantifiers": "Each admissible pair has one function ε, chosen before the quantifier imposing the gcd equality at every n.",
+      "scope_and_credit": "Svinin conjectures the power-of-two formula at the start of printed p. 10. TrureTuring proves it for the forward example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is included in the comparison with index one. Repeated gcd values in the table are consistent with weak monotonicity.",
+      "clause": "exponent-nondecrease",
+      "conclusion": "The direction ε(n) ≤ ε(n+1) permits equal consecutive exponents and expresses nondecrease.",
+      "definitions": "On ℕ, adjacent weak inequalities give a nondecreasing sequence by transitivity along the intervening indices.",
+      "dependencies": "The order is the standard order on ℕ. The fixed Lean theorem proves the adjacent inequality for its chosen exponent function.",
+      "hypotheses": "The comparison concerns the natural-valued exponents of the ordinary gcd for the fixed positive integral forward pair.",
+      "nonvacuity": "Existence of the source pair and its exponent function ensures there is an actual forward exponent sequence to compare.",
+      "quantifiers": "The adjacent comparison holds for every n, and it uses the same ε chosen for the gcd equalities of that pair.",
+      "scope_and_credit": "The nondecrease condition is in Svinin's conjecture on p. 10 and is proved at every natural index by TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e825557690ec91bc41d9848ffd1963b2baf6abd966bfe79c036310de337449c9",
+  "repository": "lean4human/L4H-20261209-145509-3375-SvininForwardGcd",
+  "reviewer_operation": "site-review-BtIhXvvNUr3IblucBANe8TVYHwgGkE2hWgtdkzc_zgE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked equation (0.2) on printed p. 1, the data and integrality discussion and gcd definition in §6 on printed p. 9, and the opening conjecture paragraph on printed p. 10 against the frozen manuscript and Lean target. Both initial triples, both recurrence equations, strict positivity, and every forward index starting at zero are present. The target explicitly requires a source pair and then gives integrality and both gcd properties for every such pair with one common natural-valued exponent function per pair. The general paper system is indexed by ℤ. This review covers the archived forward specialization of the single §6 example. The conjecture is Svinin's and the full forward formal proof is the cited TrureTuring declaration.",
+  "source_digest": "3967e640a62fc9c4370c6a01da8c5d2a80d368c33087d4b219b4a66e8a60d6d8",
+  "target_id": "proposition"
+}
