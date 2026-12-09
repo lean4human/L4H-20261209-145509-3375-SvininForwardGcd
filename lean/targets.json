@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-145509-3375-SvininForwardGcd",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider pairs of positive rational sequences \\(x,y\\) indexed by \\(n=0,1,2,\\ldots\\), with\n\\[\n(x_0,x_1,x_2)=(1,1,2),\\qquad\n(y_0,y_1,y_2)=(1,1,3).\n\\]\nand satisfying the following coupled recurrences for every \\(n\\ge 0\\).\n\\[\n\\begin{aligned}\nx_n y_{n+3} &= 4x_{n+1}y_{n+2}+2x_{n+2}y_{n+1},\\\\\ny_n x_{n+3} &= 4y_{n+1}x_{n+2}+y_{n+2}x_{n+1}.\n\\end{aligned}\n\\]\n\nShow that such a pair exists and that every such pair has integer terms. The conjecture is that for every such pair there is a function \\(\\varepsilon:\\mathbb{N}\\to\\mathbb{N}\\) such that for all \\(n\\ge 0\\),\n\\[\n\\gcd(x_n,y_n)=2^{\\varepsilon(n)},\\qquad\n\\varepsilon(n)\\le \\varepsilon(n+1).\n\\]",
+          "title": "Svinin’s forward gcd conjecture (§6)",
+          "value": "The conjecture asks whether 2 is the only possible prime divisor of the gcd of the two integer sequences at each index, and whether its exponent can ever decrease."
+        },
+        "zh": {
+          "statement": "考虑正有理数序列对 \\(x,y\\)，索引为 \\(n=0,1,2,\\ldots\\)，初值为\n\\[\n(x_0,x_1,x_2)=(1,1,2),\\qquad\n(y_0,y_1,y_2)=(1,1,3).\n\\]\n且对每个 \\(n\\ge 0\\) 满足以下耦合递推方程。\n\\[\n\\begin{aligned}\nx_n y_{n+3} &= 4x_{n+1}y_{n+2}+2x_{n+2}y_{n+1},\\\\\ny_n x_{n+3} &= 4y_{n+1}x_{n+2}+y_{n+2}x_{n+1}.\n\\end{aligned}\n\\]\n\n证明这样的序列对存在，而且每个满足条件的序列对的各项都是整数。猜想断言，对每个这样的序列对，存在函数 \\(\\varepsilon:\\mathbb{N}\\to\\mathbb{N}\\)，使得对所有 \\(n\\ge 0\\) 都有\n\\[\n\\gcd(x_n,y_n)=2^{\\varepsilon(n)},\\qquad\n\\varepsilon(n)\\le \\varepsilon(n+1).\n\\]",
+          "title": "Svinin 正向递推最大公约数猜想（第 6 节）",
+          "value": "该猜想询问两列整数在同一索引处的最大公约数是否只含素因子 2，以及 2 的指数是否会随索引下降。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrei K. Svinin"
+        ],
+        "locator": "arXiv:2611.02309v1, §6, first paragraph on p. 10, for the example on p. 9 using equation (0.2) on p. 1. The registered target takes the forward indices n ≥ 0.",
+        "path": "README.md",
+        "prior_credit": "Svinin applies Theorem 5.1 in §6 to establish integrality for this example, lists its gcd values for indices 0 through 8, and conjectures the power of two and the monotonicity of its exponent. The TrureTuring contributors prove forward existence, integrality and the full forward gcd assertion in LaurentSystemGcdPowerOfTwo.result.",
+        "revision": "dc9bd825b3fba78b407a909ead53c6a523167466",
+        "sha256": "3967e640a62fc9c4370c6a01da8c5d2a80d368c33087d4b219b4a66e8a60d6d8"
+      },
+      "state": "preparing",
+      "target_digest": "5c79dfac3b7fc5fe67e2a330a1f4d60cfa2df90f53e65045c88ede3a8efc4984"
+    }
+  }
 }
